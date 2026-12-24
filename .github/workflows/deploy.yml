@@ -27,7 +27,7 @@ jobs:
           jupyter lite build --contents content --output-dir dist
           for f in dist/notebooks/index.html dist/lab/index.html; do
             if [ -f "$f" ]; then
-              sed -i 's|</head>|<style>.jp-Notebook-footer { display: none !important; }</style></head>|' "$f"
+              sed -i 's|</head>|<style>.jp-Notebook-footer, .jp-MarkdownCell .jp-cell-toolbar, .jp-RawCell .jp-cell-toolbar { display: none !important; }</style></head>|' "$f"
             fi
           done
       - name: Upload artifact
