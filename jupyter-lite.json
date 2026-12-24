@@ -4,7 +4,6 @@
     "enableMemoryStorage": true,
     "disabledExtensions": [
       "@jupyterlab/mainmenu-extension",
-      "@jupyterlab/cell-toolbar-extension",
       "@jupyterlab/application-extension:context-menu",
       "@jupyter-notebook/lab-extension",
       "@jupyter-notebook/application-extension:logo"
