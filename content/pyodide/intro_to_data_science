@@ -1,0 +1,260 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "id": "md-intro",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "# 1: Introduction to Data Science\n",
+        "\n",
+        "The U.S. Census Bureau defines data science as *\"a field of study that uses scientific methods, processes, and systems to extract knowledge and insights from data.\"* In data science we analyze data to pull out meaningful insights, draw conclusions, make predictions, and support decision making.\n",
+        "\n",
+        "Data science is part of everyday life. If you've ever seen personalized ads or browsed recommended song lists based on music that you're currently listening to, you've experienced data science at work. Data science combines skills from statistics and mathematics, computer science, and domain-specific knowledge. This makes the field very versatile, with domains spanning healthcare, finance, business, education, scientific and social research, and many more.\n",
+        "\n",
+        "The first important part of data science is the data itself. In this class we will discover the importance of using a large dataset with diverse data points if we want our conclusions about the data to be useful. Then, with an appropriate large and diverse dataset, we will use programming techniques to apply statistical calculation to explore the data, make predictions and inferences, and draw conclusions about the data.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "## A Little Tour of Data Science\n",
+        "\n",
+        "We now take a look at a simple example of data science at work by exploring data from the classic book *The Secret Garden* by Frances Hodgson Burnett. We'll investigate what a large and diverse dataset means, then we explore the dataset and see whether we can make a prediction with the data. Along the way we'll see some of the code and statistical concepts that are used by data scientists.\n",
+        "\n",
+        "> *The book **The Secret Garden** is online in the public domain at [Project Gutenberg](https://www.gutenberg.org/ebooks/113). You can use the link to read the online book if you like.*\n",
+        "\n",
+        "### Gather Data\n",
+        "\n",
+        "The first step is to locate the data and load it into computer memory so we can use the Python programming language to work with it. Click **Run** on each code cell below in order (or click **Run All** in the toolbar)."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "code-gather",
+      "execution_count": null,
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "outputs": [],
+      "source": [
+        "# Read the book directly from your JupyterLite files\n",
+        "with open('The Project Gutenberg eBook.txt', 'r', encoding='utf-8') as f:\n",
+        "    garden = f.read()\n",
+        "\n",
+        "# Separate into chapters\n",
+        "garden_chapters = garden.split('CHAPTER')[1:]\n",
+        "\n",
+        "# Print the first 200 characters of the first chapter to check\n",
+        "print(garden_chapters[0][:200])"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "md-size",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "Now that we have the book chapters stored in memory at a location or variable named `garden_chapters`, we can start the data analysis. One of the most common starting points in data analysis is to look at the size of the data. Below we find how many characters and how many words the book has."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "code-size",
+      "execution_count": null,
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "outputs": [],
+      "source": [
+        "# Find the number of characters and number of words in the book\n",
+        "# Initialize counters at 0, since there are 0 characters and 0 words at the start\n",
+        "total_characters = 0\n",
+        "total_words = 0\n",
+        "\n",
+        "# Go through the chapters and count all printable characters and words\n",
+        "for chapter in garden_chapters:\n",
+        "    total_characters += len(chapter) - chapter.count(' ')\n",
+        "    words = chapter.split()\n",
+        "    total_words += len(words)\n",
+        "\n",
+        "print(f'Number of characters: {total_characters:,d}')\n",
+        "print(f'Number of words: {total_words:,d}')"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "md-analyze",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "In the output above we see that the character dataset and the word dataset are both large, and each dataset is likely diverse because it has a variety of characters or words, as most books do.\n",
+        "\n",
+        "### Analyze Data\n",
+        "\n",
+        "Next we will analyze specific words in the text and see whether the data tells us something about the book.\n",
+        "\n",
+        "First, we take the list of all chapters of the book and store them in a special container that's commonly used for data analysis: a **DataFrame**. A DataFrame is a table consisting of rows and columns. We'll put each chapter in a row of the DataFrame, so the DataFrame has one column which contains the chapters of the book."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "code-dataframe",
+      "execution_count": null,
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "outputs": [],
+      "source": [
+        "# Store the chapters into a table or a DataFrame and name it chapters\n",
+        "import pandas as pd\n",
+        "\n",
+        "# Store the chapters into a table where each chapter is one row of the table\n",
+        "chapters = pd.DataFrame({'chapters': garden_chapters})\n",
+        "\n",
+        "# Print the first 5 rows of the table to check\n",
+        "chapters.head()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "md-names",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "From the output above, we can see the first five rows of the DataFrame, numbered 0–4. Each row shown is the beginning part of a chapter.\n",
+        "\n",
+        "The book *The Secret Garden* has several major characters and their names are: **Mary, Colin, Dickon, Craven, Martha, Ben, and Medlock**. Without reading the book, we want to use the dataset of the words in the book to predict which of these characters is the main character of the story.\n",
+        "\n",
+        "To do this, we'll count the number of times each name appears in the book. Counting the number of occurrences of a data value in a dataset is a basic statistics concept. From the count of each name we can infer who the main character is by choosing the name with the highest count."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "code-names",
+      "execution_count": null,
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "outputs": [],
+      "source": [
+        "# Find the number of times the names of the characters appear\n",
+        "# Identify the names of the characters to count\n",
+        "names = ['Mary', 'Colin', 'Dickon', 'Craven', 'Martha', 'Ben', 'Medlock']\n",
+        "\n",
+        "# Create room in memory to store the counts of each name\n",
+        "counts = {}\n",
+        "\n",
+        "# Go through each name and count how many times it appears in the chapters\n",
+        "for name in names:\n",
+        "    count = 0\n",
+        "    for chapter in chapters['chapters']:\n",
+        "        count += chapter.lower().count(name.lower())\n",
+        "    counts[name] = count\n",
+        "\n",
+        "# Store the name counts into a DataFrame for easier viewing\n",
+        "name_counts = pd.DataFrame(list(counts.items()), columns=['Name', 'Count'])\n",
+        "name_counts"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "md-visualize",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "From the output above, we see that **Mary** has the highest count, so we can conclude or infer that Mary is most likely the main character. When we **infer** something, we reach a conclusion about it by combining facts with reasoning, rather than by directly observing it. In this case the fact (Mary has the highest name count) and the reasoning (the most important character will appear the most times in the book) are used to infer that Mary is the main character, without actually reading the book.\n",
+        "\n",
+        "### Visualize Data\n",
+        "\n",
+        "Even though the name count for Mary is already very convincing, often in data science we display the resulting data in an appropriate plot to clearly show the pattern in the data. This is called **data visualization**.\n",
+        "\n",
+        "Let's plot the counts of all the names and see if data visualization really shows who the main character is."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "id": "code-plot",
+      "execution_count": null,
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "outputs": [],
+      "source": [
+        "# Plot the count of each name\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "name_counts.plot(x='Name', y='Count', kind='barh', legend=False)\n",
+        "plt.xlabel(\"Number of Occurrences\")\n",
+        "plt.ylabel(\"Character Name\")\n",
+        "plt.title(\"Count of Each Character's Name in The Secret Garden\")\n",
+        "plt.tight_layout()\n",
+        "plt.show()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "md-summary",
+      "metadata": {
+        "editable": false,
+        "deletable": false
+      },
+      "source": [
+        "It's pretty clear that Mary's name appears the most in the book, so we can infer that Mary is the main character of the story. If you've read the book *The Secret Garden*, you can confirm whether our data science exercise reaches a correct conclusion, and if you haven't read the book, a quick online search can also confirm our conclusion.\n",
+        "\n",
+        "Through this quick tour, we see a few key components of a data science application:\n",
+        "\n",
+        "* **A large and diverse dataset.** If we only looked at one chapter of the book (a small dataset), the count of each character name in the chapter may not be the same as the count in the entire book and we might arrive at the wrong main character. This is why choosing a large and diverse dataset is important.\n",
+        "* **Appropriate statistical and visualization methods.** Using the right methods, we can see different patterns in the data, such as how large the dataset is.\n",
+        "* **Data-driven conclusions.** With a good dataset and appropriate statistical methods, we can come to a correct conclusion about a characteristic of the book (such as who the main character is) without personally reading the book.\n",
+        "\n",
+        "It is the extraction of meaningful patterns or insights from data that makes data science an important tool for many industries, and it also makes data science the basis for machine learning and artificial intelligence.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "## Summary\n",
+        "\n",
+        "* A data scientist uses programming and statistical techniques to analyze large and diverse datasets and infer characteristics of the data.\n",
+        "* The ability to make inferences from data allows for data-driven decisions, such as what medical treatment to use or what business policy to implement, and leads to the development of artificial intelligence models that work with and make predictions based on insights and relationships in the data.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "*This page titled **1: Introduction to Data Science** is shared under a CC BY 4.0 license and was authored, remixed, and/or curated by Clare Nguyen.*"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python (Pyodide)",
+      "language": "python",
+      "name": "python"
+    },
+    "language_info": {
+      "codemirror_mode": {
+        "name": "python",
+        "version": 3
+      },
+      "file_extension": ".py",
+      "mimetype": "text/x-python",
+      "name": "python",
+      "nbconvert_exporter": "python",
+      "pygments_lexer": "ipython3",
+      "version": "3.11"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
