@@ -9,12 +9,20 @@
       { "name": "cellType", "disabled": true },
       { "name": "interrupt", "disabled": true },
       { "name": "run", "disabled": true },
+      { "name": "restart", "disabled": true },
       {
         "name": "run-cell",
         "command": "notebook:run-cell",
         "label": "Run",
         "icon": "ui-components:run",
         "rank": 30
+      },
+      {
+        "name": "restart-clear",
+        "command": "notebook:restart-clear-output",
+        "label": "Restart & Clear",
+        "icon": "ui-components:refresh",
+        "rank": 32
       },
       {
         "name": "run-all",
