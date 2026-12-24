@@ -1,6 +1,11 @@
 {
   "jupyter-lite-schema-version": 0,
   "jupyter-config-data": {
-    "enableMemoryStorage": true
+    "enableMemoryStorage": true,
+    "disabledExtensions": [
+      "@jupyterlab/mainmenu-extension",
+      "@jupyterlab/cell-toolbar-extension",
+      "@jupyterlab/application-extension:context-menu"
+    ]
   }
 }
