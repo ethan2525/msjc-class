@@ -32,6 +32,36 @@
       }
     ]
   },
+  "@jupyterlab/cell-toolbar-extension:plugin": {
+    "toolbar": [
+      { "name": "duplicate-cell", "disabled": true },
+      { "name": "move-cell-up", "disabled": true },
+      { "name": "move-cell-down", "disabled": true },
+      { "name": "insert-cell-above", "disabled": true },
+      { "name": "insert-cell-below", "disabled": true },
+      { "name": "delete-cell", "disabled": true },
+      {
+        "name": "run-cell",
+        "command": "notebook:run-cell",
+        "label": "Run",
+        "icon": "ui-components:run",
+        "rank": 10
+      },
+      {
+        "name": "restart-clear",
+        "command": "notebook:restart-clear-output",
+        "label": "Restart & Clear",
+        "icon": "ui-components:refresh",
+        "rank": 20
+      },
+      {
+        "name": "run-all",
+        "command": "notebook:run-all-cells",
+        "label": "Run All",
+        "rank": 30
+      }
+    ]
+  },
   "@jupyterlab/shortcuts-extension:shortcuts": {
     "shortcuts": [
       {
